@@ -98,6 +98,7 @@
         defer
     ></script>
     <script src="{{ asset('assets/js/init-alpine.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('lightbox2/dist/css/lightbox.min.css') }}">
 </head>
 <body>
 <div
@@ -142,6 +143,34 @@
                             ></path>
                         </svg>
                         <span class="ml-4">Data Rental</span>
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    @if(request()->is('list-rent*', 'detail-rent*'))
+                        <span class="absolute inset-y-0 left-0 w-1 bg-purple-600 rounded-tr-lg rounded-br-lg" aria-hidden="true"></span>
+                    @endif
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ request()->is('list-rent*', 'detail-rent*') ? 'text-gray-800 dark:text-gray-100' : '' }}"
+                        href="{{ route('rents.list') }}"
+                    >
+                        <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                        <span class="ml-4">List Rental</span>
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    @if(request()->is('gallery*'))
+                        <span class="absolute inset-y-0 left-0 w-1 bg-purple-600 rounded-tr-lg rounded-br-lg" aria-hidden="true"></span>
+                    @endif
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ request()->is('gallery*') ? 'text-gray-800 dark:text-gray-100' : '' }}"
+                        href="{{ route('gallery.index') }}"
+                    >
+                        <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="ml-4">Gallery</span>
                     </a>
                 </li>
                 @if(Auth::check() && Auth::user()->level == 'admin')
@@ -235,6 +264,34 @@
                             ></path>
                         </svg>
                         <span class="ml-4">Data Rental</span>
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    @if(request()->is('list-rent*', 'detail-rent*'))
+                        <span class="absolute inset-y-0 left-0 w-1 bg-purple-600 rounded-tr-lg rounded-br-lg" aria-hidden="true"></span>
+                    @endif
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ request()->is('list-rent*', 'detail-rent*') ? 'text-gray-800 dark:text-gray-100' : '' }}"
+                        href="{{ route('rents.list') }}"
+                    >
+                        <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                        <span class="ml-4">List Rental</span>
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    @if(request()->is('gallery*'))
+                        <span class="absolute inset-y-0 left-0 w-1 bg-purple-600 rounded-tr-lg rounded-br-lg" aria-hidden="true"></span>
+                    @endif
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ request()->is('gallery*') ? 'text-gray-800 dark:text-gray-100' : '' }}"
+                        href="{{ route('gallery.index') }}"
+                    >
+                        <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="ml-4">Gallery</span>
                     </a>
                 </li>
                 @if(Auth::check() && Auth::user()->level == 'admin')
@@ -373,10 +430,86 @@
                         </button>
                     </li>
 
-                    <!-- Profile menu -->
+                    <!-- Notifications menu (Admin only) -->
+                    @if(Auth::check() && Auth::user()->isAdmin())
+                    @php
+                        $unreadCount = Auth::user()->unreadNotifications()->count();
+                        $latestNotifications = Auth::user()->notifications()->latest()->take(10)->get();
+                    @endphp
                     <li class="relative">
                         <button
-                            class="align-middle rounded-full focus:shadow-outline-purple focus:outline-none"
+                            class="relative align-middle rounded-md focus:outline-none focus:shadow-outline-purple"
+                            @click="toggleNotificationsMenu"
+                            @keydown.escape="closeNotificationsMenu"
+                            aria-label="Notifications"
+                            aria-haspopup="true"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"
+                                ></path>
+                            </svg>
+                            @if($unreadCount > 0)
+                                <span
+                                    class="absolute top-0 right-0 inline-flex items-center justify-center px-1 text-xs font-bold leading-none text-white transform translate-x-1 -translate-y-1 bg-red-600 rounded-full"
+                                    style="min-width: 1.1rem; height: 1.1rem; font-size: 0.65rem;"
+                                >
+                                    {{ $unreadCount }}
+                                </span>
+                            @endif
+                        </button>
+                        <div
+                            x-show="isNotificationsMenuOpen"
+                            @click.away="closeNotificationsMenu"
+                            @keydown.escape="closeNotificationsMenu"
+                            class="absolute right-0 w-64 p-2 mt-2 space-y-2 text-gray-600 bg-white border border-gray-100 rounded-md shadow-md dark:text-gray-300 dark:border-gray-700 dark:bg-gray-700 z-30"
+                            style="display: none; width: 20rem;"
+                        >
+                            <div class="flex items-center justify-between px-2 py-1 border-b border-gray-200 dark:border-gray-600">
+                                <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">
+                                    Notifikasi ({{ $unreadCount }} belum dibaca)
+                                </span>
+                                @if($unreadCount > 0)
+                                    <form action="{{ route('notifications.markRead') }}" method="POST">
+                                        @csrf
+                                        <button
+                                            type="submit"
+                                            class="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline focus:outline-none"
+                                        >
+                                            Tandai semua dibaca
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
+                            <ul class="space-y-1" style="max-height: 16rem; overflow-y: auto;">
+                                @forelse($latestNotifications as $n)
+                                    <li class="px-2 py-2 text-xs rounded-md border-b border-gray-100 dark:border-gray-600 {{ $n->read_at ? 'text-gray-500 dark:text-gray-400' : 'font-semibold text-purple-700 bg-purple-100 dark:bg-gray-800 dark:text-purple-300' }}">
+                                        <div>{{ $n->data['pesan'] ?? 'Notifikasi baru' }}</div>
+                                        @if(!empty($n->data['email']))
+                                            <div class="text-xs text-gray-500 dark:text-gray-400">{{ $n->data['email'] }}</div>
+                                        @endif
+                                        <div class="text-xs text-gray-400 mt-1">{{ $n->created_at->diffForHumans() }}</div>
+                                    </li>
+                                @empty
+                                    <li class="px-2 py-3 text-xs text-center text-gray-500 dark:text-gray-400">
+                                        Belum ada notifikasi.
+                                    </li>
+                                @endforelse
+                            </ul>
+                        </div>
+                    </li>
+                    @endif
+
+                    <!-- Profile menu -->
+                    @auth
+                    <li class="relative">
+                        <button
+                            class="flex items-center space-x-2 align-middle rounded-full focus:shadow-outline-purple focus:outline-none"
                             @click="toggleProfileMenu"
                             @keydown.escape="closeProfileMenu"
                             aria-label="Account"
@@ -384,8 +517,9 @@
                         >
                             <img
                                 class="object-cover w-8 h-8 rounded-full"
-                                src="https://images.unsplash.com/photo-1502378735452-bc7d86632805?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=200&fit=max&s=aa3a807e1bbdfd4364d1f449eaa96d82"
+                                src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1502378735452-bc7d86632805?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=200&fit=max&s=aa3a807e1bbdfd4364d1f449eaa96d82' }}"
                                 alt="Profile photo"
+                                referrerpolicy="no-referrer"
                                 aria-hidden="true"
                             />
                         </button>
@@ -396,9 +530,16 @@
                                 x-transition:leave-end="opacity-0"
                                 @click.away="closeProfileMenu"
                                 @keydown.escape="closeProfileMenu"
-                                class="absolute right-0 w-56 p-2 mt-2 space-y-2 text-gray-600 bg-white border border-gray-100 rounded-md shadow-md dark:border-gray-700 dark:text-gray-300 dark:bg-gray-700"
+                                class="absolute right-0 w-56 p-2 mt-2 space-y-2 text-gray-600 bg-white border border-gray-100 rounded-md shadow-md dark:border-gray-700 dark:text-gray-300 dark:bg-gray-700 z-30"
                                 aria-label="submenu"
                             >
+                                <li class="px-2 py-1 border-b border-gray-100 dark:border-gray-600">
+                                    <p class="text-xs font-semibold text-gray-700 dark:text-gray-200 truncate">{{ Auth::user()->name }}</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ Auth::user()->email }}</p>
+                                    <span class="inline-block mt-1 px-2 py-1 text-xs font-semibold rounded-full {{ Auth::user()->isAdmin() ? 'text-red-700 bg-red-100' : 'text-purple-700 bg-purple-100' }}">
+                                        {{ Auth::user()->level }}
+                                    </span>
+                                </li>
                                 <li class="flex">
                                     <a
                                         class="inline-flex items-center w-full px-2 py-1 text-sm font-semibold transition-colors duration-150 rounded-md hover:bg-gray-100 hover:text-gray-800 dark:hover:bg-gray-800 dark:hover:text-gray-200"
@@ -426,6 +567,16 @@
                             </ul>
                         </template>
                     </li>
+                    @else
+                    <li>
+                        <a
+                            href="{{ route('login') }}"
+                            class="px-3 py-1 text-sm font-semibold text-white bg-purple-600 rounded-lg hover:bg-purple-700"
+                        >
+                            Login
+                        </a>
+                    </li>
+                    @endauth
                 </ul>
             </div>
         </header>
@@ -436,5 +587,6 @@
         </main>
     </div>
 </div>
+<script src="{{ asset('lightbox2/dist/js/lightbox-plus-jquery.min.js') }}"></script>
 </body>
 </html>

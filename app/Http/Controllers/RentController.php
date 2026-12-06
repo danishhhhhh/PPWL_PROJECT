@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Rent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class RentController extends Controller
 {
@@ -15,7 +16,7 @@ class RentController extends Controller
 
     public function index()
     {
-        $batas = 5;
+        $batas = 6;
 
         $rents = Rent::orderBy('id', 'desc')
             ->paginate($batas);
@@ -119,6 +120,7 @@ class RentController extends Controller
 
         Rent::create([
             'name' => $request->name,
+            'rent_seo' => Str::slug($request->name),
             'price' => $request->price,
             'rent_type' => $request->rent_type,
             'availability' => $request->availability,
@@ -167,6 +169,7 @@ class RentController extends Controller
 
         $data = [
             'name' => $request->name,
+            'rent_seo' => Str::slug($request->name),
             'price' => $request->price,
             'rent_type' => $request->rent_type,
             'availability' => $request->availability,
@@ -196,5 +199,20 @@ class RentController extends Controller
         $rent->delete();
 
         return redirect('/rents')->with('pesan', 'Data berhasil dihapus!');
+    }
+
+    public function listrent()
+    {
+        $rents = Rent::orderBy('id', 'desc')->paginate(9);
+
+        return view('rents.list', compact('rents'));
+    }
+
+    public function galrent($slug)
+    {
+        $rent = Rent::where('rent_seo', $slug)->firstOrFail();
+        $galleries = $rent->photos()->orderBy('id', 'desc')->paginate(6);
+
+        return view('rents.detail', compact('rent', 'galleries'));
     }
 }

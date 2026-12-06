@@ -160,12 +160,10 @@
         </form>
     </div>
 
-    <!-- Cards Grid (Sesuai Windmill Dashboard & Subbab 3.2.2) -->
     <div class="grid gap-6 mb-8 md:grid-cols-2 xl:grid-cols-3">
         @forelse($rents as $rent)
             <div class="min-w-0 p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800 flex flex-col justify-between hover:shadow-md transition-shadow duration-150">
                 <div>
-                    <!-- Foto Barang dengan Badges (Ukuran konsisten 190px ada atau tidak ada gambar) -->
                     <div class="card-img-container mb-4 bg-gray-100 dark:bg-gray-700">
 
                         @if($rent->image)
@@ -185,7 +183,6 @@
                             </div>
                         @endif
 
-                        <!-- Badge Status Ketersediaan (Pojok Kiri Atas) -->
                         <div class="absolute top-2 left-2">
                             @if($rent->availability)
                                 <span class="card-badge card-badge-green">
@@ -198,7 +195,6 @@
                             @endif
                         </div>
 
-                        <!-- Badge Jenis Sewa (Pojok Kanan Atas - Jelas terlihat) -->
                         <div class="absolute top-2 right-2">
                             <span class="card-badge {{ $rent->rent_type === 'Mingguan' ? 'card-badge-teal' : 'card-badge-purple' }}">
                                 {{ $rent->rent_type ?? 'Harian' }}
@@ -206,7 +202,6 @@
                         </div>
                     </div>
 
-                    <!-- Header Card: Nama & Harga (Ukuran teks dan durasi seimbang) -->
                     <div class="mb-3">
                         <h4 class="text-lg font-semibold text-gray-700 dark:text-gray-200 truncate" title="{{ $rent->name }}">
                             {{ $rent->name }}
@@ -221,7 +216,6 @@
                         </div>
                     </div>
 
-                    <!-- Detail Spesifikasi (1 Line Teks + Ukuran Icon Pas 16px) -->
                     <div class="pt-3 pb-3 mb-4 border-t border-b border-gray-100 dark:border-gray-700 text-xs space-y-2">
                         <div class="card-spec-row text-gray-600 dark:text-gray-400">
                             <span class="card-spec-label text-gray-500 dark:text-gray-400">
